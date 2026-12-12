@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "placement_gate",
+      "front_man": "gate_keeper",
+      "aliases": [
+        "placement_gate",
+        "gate_keeper"
+      ],
+      "url": "placement_gate"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

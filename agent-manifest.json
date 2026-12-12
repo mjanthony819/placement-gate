@@ -1,0 +1,38 @@
+{
+  "brand": "Placement Gate",
+  "networks": [
+    {
+      "name": "placement_gate",
+      "front_man": "gate_keeper",
+      "hocon": "./placement_gate.network.json",
+      "description": "Ask a placement cell's public desk which companies you can sit for, why one is blocked, and what the cell's rules mean. Your marks stay in your browser; the verdict is computed there.",
+      "tags": ["agentified-website", "education", "eligibility"],
+      "sample_queries": [
+        "Which companies can I sit for right now?",
+        "Why am I blocked for Meridian Labs?",
+        "What CGPA does Cobalt Analytics ask for?",
+        "What does the one-offer rule mean for me?",
+        "Save Northwind and Cobalt to my shortlist.",
+        "Can you tell me my CGPA?"
+      ]
+    }
+  ],
+  "llm_router": { "base_url": "https://api.otari.ai/api/v1", "mock": false, "byok_router": "https://api.otari.ai/api/v1" },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [], "note": "This desk calls no partner site. Other agentic sites may call it through the action bridge, which shares only read actions." },
+  "agent_mcp": { "protocol": "nsdeploy-agent-mcp/v1", "network": "placement_gate", "front_man": "gate_keeper", "available": false, "reason": "This is a static bundle; a public MCP facade requires an application host." },
+  "theme": { "primary": "#b8f24a" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [{ "network": "placement_gate", "front_man": "gate_keeper", "aliases": ["placement_gate", "gate_keeper"], "url": "placement_gate" }],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "direct_mcp_requires_cors": true, "public_mcp_facade": false },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": ["list_companies", "get_company_rules", "check_eligibility", "get_policy", "save_shortlist"]
+  }
+}

@@ -49,15 +49,15 @@ export class AssistantMount {
       ChatFollow.start(document.querySelector("#agent-app"));
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.textContent = needsKey
-        ? "Assistant needs your AI provider key. Add it in AI model settings below."
-        : "Assistant connected to this page.";
+        ? "Agent panel idle: add an AI provider key in AI model settings to run this page's network on a model. The desk above needs no key."
+        : "Agent panel connected: this page's network is running on your model.";
       if (!needsKey) {
         AssistantMount.greet();
       }
       return booted.engine;
     } catch (error) {
       // The page must keep working without the assistant.
-      status.textContent = "The assistant could not load. You can still use the page directly.";
+      status.textContent = "The agent panel could not load. The desk above and the page still work without it.";
       console.error("Assistant startup failed", error);
       return null;
     }

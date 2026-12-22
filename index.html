@@ -10,6 +10,7 @@
     <script type="module" src="script.js"></script>
     <script type="module" src="ui.js"></script>
     <script type="module" src="site.js"></script>
+    <script type="module" src="desk.js"></script>
   </head>
   <body>
     <header>
@@ -61,16 +62,33 @@
       </section>
       <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
         <h2 id="assistant-heading">Ask the desk</h2>
-        <p>Ask which companies you can sit for, why one is blocked, or what the one-offer rule means. The assistant calls this page's own tools, so every verdict it gives comes from the same code the page uses.</p>
-        <p class="assistant-note">Your messages and this page's public data go to the model provider you choose below. Your marks do not: the check runs here. You confirm anything that changes the page.</p>
-        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. The page still works on its own.</p>
-        <div id="agent-app">
-          <div data-ns-slot="header"></div>
-          <div class="assistant-tools">
-            <div data-ns-slot="agents"></div>
-            <details class="assistant-settings"><summary>⚙ AI model settings</summary><div data-ns-slot="settings"></div></details>
+        <p>Ask which companies you can sit for, why one is blocked, or what the one-offer rule means. The desk answers from this page's own data with rules, not a model, so it needs no API key and makes no network call.</p>
+        <p class="desk-mode">Local rules mode: this chat runs in your browser, answers from the published criteria, and never sees your marks.</p>
+        <div id="desk-app" class="desk">
+          <div id="desk-log" class="desk-log" role="log" aria-live="polite" aria-label="Desk conversation"></div>
+          <form id="desk-form" class="desk-form" autocomplete="off">
+            <label class="visually-hidden" for="desk-input">Ask the desk a question</label>
+            <input id="desk-input" name="question" type="text" placeholder="e.g. Which companies can I sit for?">
+            <button id="desk-send" type="submit">Ask</button>
+          </form>
+          <div id="desk-samples" class="desk-samples" aria-label="Example questions">
+            <button type="button" class="ghost">Which companies can I sit for?</button>
+            <button type="button" class="ghost">Why am I blocked for Meridian Labs?</button>
+            <button type="button" class="ghost">What does the one-offer rule mean for me?</button>
           </div>
-          <div data-ns-slot="chat"></div>
+        </div>
+        <div class="assistant-model">
+          <h3>Run the agent on a model <span class="opt">(optional)</span></h3>
+          <p class="assistant-note">The same five actions are also published as an agent network, so another site or an agent can call them, and a visitor can run the network on a model with their own key. Without a key this panel stays idle; the desk above needs none.</p>
+          <p id="assistant-status" role="status">Agent panel idle: add an AI provider key below to run this page's network on a model.</p>
+          <div id="agent-app">
+            <div data-ns-slot="header"></div>
+            <div class="assistant-tools">
+              <div data-ns-slot="agents"></div>
+              <details class="assistant-settings"><summary>⚙ AI model settings</summary><div data-ns-slot="settings"></div></details>
+            </div>
+            <div data-ns-slot="chat"></div>
+          </div>
         </div>
       </section>
     </main>
